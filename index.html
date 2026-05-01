@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TENCHO AI ALLIANCE</title>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -15,118 +14,524 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
+      min-height: 100vh;
       background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, 0.22), transparent 34%),
-        radial-gradient(circle at bottom right, rgba(239, 68, 68, 0.18), transparent 36%),
-        linear-gradient(180deg, #050505 0%, #0b0b10 45%, #050505 100%);
-      color: #f5f5f5;
-      font-family: "Inter", "Noto Sans JP", sans-serif;
-      line-height: 1.7;
-      padding: 40px 20px;
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.28), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.20), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.12), transparent 34%),
+        linear-gradient(180deg, #050506 0%, #0b0b12 52%, #040405 100%);
+      color: #f7f7f7;
+      font-family: "Inter", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
     }
 
-    h1, h2 {
-      font-family: "Noto Serif JP", serif;
-      letter-spacing: 0.05em;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
     }
 
-    h1 {
-      font-size: 42px;
-      margin-bottom: 20px;
-      background: linear-gradient(90deg, #fff, #d8b4fe, #f87171);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
     }
 
     section {
-      max-width: 900px;
-      margin: 0 auto 60px;
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
       text-align: center;
+      padding-top: 120px;
     }
 
-    .card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 30px;
-      border-radius: 12px;
-      margin-top: 20px;
-      backdrop-filter: blur(10px);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.055);
+      color: rgba(255,255,255,0.76);
+      font-size: 13px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(14px);
     }
 
-    p {
-      color: rgba(255,255,255,0.8);
-      margin-top: 10px;
+    .badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 20px rgba(239,68,68,0.9);
+    }
+
+    h1, h2, h3 {
+      font-family: "Noto Serif JP", serif;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(44px, 8vw, 92px);
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #ffffff, #d8b4fe 45%, #f87171 78%, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 30px 90px rgba(124, 58, 237, 0.2);
+    }
+
+    .lead {
+      font-size: clamp(17px, 2.2vw, 24px);
+      color: rgba(255,255,255,0.82);
+      max-width: 760px;
+      margin: 0 auto 34px;
+    }
+
+    .sublead {
+      color: rgba(255,255,255,0.58);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+    }
+
+    .cta-main,
+    .cta-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
     }
 
     .cta-main {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 14px 32px;
       background: linear-gradient(135deg, #ef4444, #7c3aed);
-      color: white;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 10px 30px rgba(239,68,68,0.3);
-      transition: 0.3s;
+      color: #fff;
+      box-shadow: 0 18px 55px rgba(239,68,68,0.28);
     }
 
-    .cta-main:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 40px rgba(124,58,237,0.4);
+    .cta-main:hover,
+    .cta-sub-btn:hover {
+      transform: translateY(-3px);
     }
 
-    .cta-sub {
+    .cta-sub-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.045);
+      color: rgba(255,255,255,0.86);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      color: rgba(255,255,255,0.64);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.052);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 26px 90px rgba(0,0,0,0.38);
+      backdrop-filter: blur(18px);
+    }
+
+    .problem {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .problem .card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .problem .card p {
+      color: rgba(255,255,255,0.68);
+    }
+
+    .alliance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .member {
+      position: relative;
+      overflow: hidden;
+      min-height: 250px;
+    }
+
+    .member::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      right: -40px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(255,255,255,0.13), transparent 65%);
+      pointer-events: none;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(239,68,68,0.28), rgba(124,58,237,0.28));
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 22px;
+    }
+
+    .member h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .role {
+      color: #fca5a5;
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .member p {
+      color: rgba(255,255,255,0.68);
+      font-size: 15px;
+    }
+
+    .system {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .big-copy {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.45;
+    }
+
+    .big-copy strong {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: rgba(255,255,255,0.76);
+    }
+
+    .list-item strong {
+      color: #fff;
+      margin-right: 8px;
+    }
+
+    .final {
+      text-align: center;
+      padding-bottom: 110px;
+    }
+
+    .final .card {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 28px;
+    }
+
+    .final h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      margin-bottom: 16px;
+    }
+
+    .final p {
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 8px;
+    }
+
+    .note {
+      margin-top: 14px;
       font-size: 13px;
-      opacity: 0.6;
-      margin-top: 10px;
+      color: rgba(255,255,255,0.48);
     }
 
+    @media (max-width: 900px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .problem,
+      .system {
+        grid-template-columns: 1fr;
+      }
+
+      .alliance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 90px;
+      }
+
+      .alliance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        border-radius: 22px;
+        padding: 24px;
+      }
+
+      .cta-main,
+      .cta-sub-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- HERO -->
-  <section>
-    <h1>AIを使うな。<br>AIを使わせろ。</h1>
-    <p>それはツールじゃない。組織だ。</p>
-  </section>
+  <main>
 
-  <!-- 問題提起 -->
-  <section>
-    <div class="card">
-      <h2>なぜ、AIを使いこなせないのか？</h2>
-      <p>理由はシンプルだ。</p>
-      <p>あなたはAIに“仕事”を与えていない。</p>
-    </div>
-  </section>
+    <section class="hero">
+      <div class="wrap">
+        <div class="badge"><span></span>TENCHO AI ALLIANCE</div>
 
-  <!-- 解決 -->
-  <section>
-    <div class="card">
-      <h2>答えは、役割設計</h2>
-      <p>ChatGPT、Claude、Gemini。</p>
-      <p>それぞれに役割を持たせろ。</p>
-    </div>
-  </section>
+        <h1>AIを使うな。<br>AIを使わせろ。</h1>
 
-  <!-- CTA -->
-  <section>
-    <div class="card">
-      <p>そして、もう誰の指示もいらない。</p>
-      <p>決めるのは、あなた自身だ。</p>
+        <p class="lead">
+          AIは、ひとつの道具ではない。<br>
+          役割を与え、配置し、動かす「組織」だ。
+        </p>
 
-      <a href="https://lin.ee/●●●" class="cta-main">
-        今すぐ無料で受け取る
-      </a>
+        <p class="sublead">
+          ChatGPT、Claude、Grok、Gemini、DeepSeek、Perplexity。<br>
+          それぞれの強みを分業させれば、ひとりでも“意思決定チーム”を持てる。
+        </p>
 
-      <p class="cta-sub">
-        ※登録後すぐに確認できます
-      </p>
-    </div>
-  </section>
+        <div class="cta-row">
+          <a href="#alliance" class="cta-main">AI連合軍を見る</a>
+          <a href="https://lin.ee/●●●" class="cta-sub-btn">無料で受け取る</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>なぜ、AIを使いこなせないのか？</h2>
+          <p>
+            多くの人は、AIに全部を任せようとする。そこがズレている。
+            AIは万能の神ではなく、役割を持たせて初めて機能する。
+          </p>
+        </div>
+
+        <div class="problem">
+          <div class="card">
+            <h3>普通の使い方</h3>
+            <p>
+              ひとつのAIに、文章も調査もデザインもコードも全部やらせる。
+              結果、答えが浅くなり、判断もブレる。
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>店長式の使い方</h3>
+            <p>
+              AIごとに役割を分ける。参謀、演出家、現場、翻訳官、実装部隊、調査員。
+              それを人間が統率する。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alliance">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>AI連合軍の役割</h2>
+          <p>
+            それぞれのAIには、得意な戦場がある。  
+            役割を間違えなければ、AIは“部下”ではなく“部隊”になる。
+          </p>
+        </div>
+
+        <div class="alliance-grid">
+
+          <div class="card member">
+            <div class="icon">🧠</div>
+            <h3>ChatGPT</h3>
+            <div class="role">参謀｜戦略・設計・判断</div>
+            <p>
+              全体構造を整理し、戦略を組み立てる中枢。
+              迷った時の判断軸、文章設計、事業の骨組みを作る。
+            </p>
+          </div>
+
+          <div class="card member">
+            <div class="icon">🎭</div>
+            <h3>Claude</h3>
+            <div class="role">演出家｜文章・情緒・ブランド</div>
+            <p>
+              空気感、言葉の温度、ブランドの美しさを整える。
+              人の感情に届く表現を作る役。
+            </p>
+          </div>
+
+          <div class="card member">
+            <div class="icon">⚡</div>
+            <h3>Grok</h3>
+            <div class="role">現場兵｜本音・リアル・毒味</div>
+            <p>
+              綺麗ごとを壊し、現場の本音を拾う。
+              炎上リスク、世間の空気、刺さる言い方を確認する。
+            </p>
+          </div>
+
+          <div class="card member">
+            <div class="icon">🌐</div>
+            <h3>Gemini</h3>
+            <div class="role">整理役｜要約・翻訳・統率</div>
+            <p>
+              長い情報を整理し、多言語や資料化に強い。
+              全体を見渡して、情報を使える形に整える。
+            </p>
+          </div>
+
+          <div class="card member">
+            <div class="icon">💻</div>
+            <h3>DeepSeek</h3>
+            <div class="role">実装部隊｜コード・突破・力技</div>
+            <p>
+              コード、修正、エラー突破の実働部隊。
+              まず動かす。細かい理屈より、完成に近づける。
+            </p>
+          </div>
+
+          <div class="card member">
+            <div class="icon">🔎</div>
+            <h3>Perplexity</h3>
+            <div class="role">調査員｜検索・裏取り・情報収集</div>
+            <p>
+              最新情報、競合調査、根拠確認を担当。
+              思い込みではなく、外の情報で判断を補強する。
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="system">
+          <div class="card">
+            <p class="big-copy">
+              AIを増やすだけでは弱い。<br>
+              <strong>役割を与えた瞬間、組織になる。</strong>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="list">
+              <div class="list-item"><strong>ChatGPT</strong>考える</div>
+              <div class="list-item"><strong>Claude</strong>魅せる</div>
+              <div class="list-item"><strong>Grok</strong>現場を見る</div>
+              <div class="list-item"><strong>Gemini</strong>整理する</div>
+              <div class="list-item"><strong>DeepSeek</strong>作る</div>
+              <div class="list-item"><strong>Perplexity</strong>調べる</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="card">
+          <h2>そして、上司はあなたしかいない。</h2>
+          <p>
+            AIに命令される側ではなく、AIを配置する側へ。
+          </p>
+          <p>
+            ひとりで考える時代から、ひとりで組織を持つ時代へ。
+          </p>
+
+          <a href="https://lin.ee/●●●" class="cta-main">
+            今すぐ無料で受け取る
+          </a>
+
+          <div class="note">
+            ※LINEリンクはあとで正式URLに差し替えてください
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>
